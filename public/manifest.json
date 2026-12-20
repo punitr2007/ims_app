@@ -1,13 +1,13 @@
 {
-  "name": "IMS NSUT Student Portal",
-  "short_name": "IMS NSUT",
-  "description": "Fast, modern academic portal for NSUT students with live attendance tracking, smart timetable, bunk simulator, offline caching, and 10,000+ notices search.",
-  "start_url": "/attendance",
-  "id": "/attendance",
+  "name": "NSUT Circulars",
+  "short_name": "NSUT Circulars",
+  "description": "Search and read every official NSUT circular, datesheet and notice posted on IMS. Unofficial, student-built.",
+  "start_url": "/",
+  "id": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#020617",
-  "theme_color": "#020617",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "orientation": "any",
   "icons": [
     {
@@ -31,33 +31,20 @@
   ],
   "shortcuts": [
     {
-      "name": "Live Attendance & Risk",
-      "short_name": "Attendance",
-      "description": "Check real-time course attendance & bunk simulator",
-      "url": "/attendance",
-      "icons": [{ "src": "/logo-192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Smart Timetable",
-      "short_name": "Timetable",
-      "description": "Weekly schedule & live lecture indicator",
-      "url": "/attendance?tab=timetable",
-      "icons": [{ "src": "/logo-192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Free APJ Rooms",
-      "short_name": "Free Rooms",
-      "description": "Find vacant classrooms & study spots",
-      "url": "/attendance?tab=room_finder",
-      "icons": [{ "src": "/logo-192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Notices & Circulars",
+      "name": "Latest circulars",
       "short_name": "Circulars",
-      "description": "Search official datesheets & circulars",
+      "description": "Newest notices from the IMS notice board",
       "url": "/",
-      "icons": [{ "src": "/logo-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/logo-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ],
-  "categories": ["education", "productivity", "utilities"]
+  "categories": [
+    "education",
+    "news"
+  ]
 }

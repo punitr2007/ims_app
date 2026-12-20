@@ -3,7 +3,7 @@ import * as cheerio from 'cheerio';
 import * as fs from 'fs';
 import * as path from 'path';
 import { generateNoticeId, parsePublisherInfo } from './lib/notice_dedupe';
-import { Notice } from '../src/lib/ims/types';
+import { Notice } from '../src/lib/notices/types';
 
 const NOTIFICATIONS_URL = 'https://www.imsnsit.org/imsnsit/notifications.php';
 const DATA_DIR = path.join(process.cwd(), 'data');

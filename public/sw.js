@@ -1,8 +1,7 @@
-// IMS NSUT Portal Service Worker - Offline Cache & Performance Booster
-const CACHE_NAME = 'ims-nsut-v2';
+// NSUT Circulars service worker: network first, cached copy when offline.
+const CACHE_NAME = 'ims-nsut-v3';
 const ASSETS_TO_CACHE = [
   '/',
-  '/attendance',
   '/manifest.json',
   '/icon.svg',
   '/logo-192.png',
@@ -35,7 +34,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // Do not cache API attendance POSTs or dynamic authentication endpoints
+  // API responses are never cached here
   if (url.pathname.startsWith('/api/')) {
     return;
   }
@@ -56,7 +55,7 @@ self.addEventListener('fetch', (event) => {
         return caches.match(event.request).then((cachedResponse) => {
           if (cachedResponse) return cachedResponse;
           if (event.request.mode === 'navigate') {
-            return caches.match('/attendance');
+            return caches.match('/');
           }
         });
       })
