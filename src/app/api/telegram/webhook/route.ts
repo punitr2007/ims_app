@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { generateWebAppToken, unbindAccount, getBoundRollNumber } from '@/lib/security/auth_guard';
 import {
   getLatestNotices,
   findNoticeById,
@@ -443,7 +442,6 @@ export async function POST(req: NextRequest) {
     }
 
     const chatId = message.chat.id;
-    const userId = message.from?.id || chatId;
     const userFirstName = message.from?.first_name || 'Student';
     const text = message.text.trim();
 
@@ -451,7 +449,7 @@ export async function POST(req: NextRequest) {
     if (text.startsWith('/start')) {
       const welcomeText =
         `👋 <b>Welcome to IMS NSUT Bot, ${userFirstName}!</b>\n\n` +
-        `Direct official circular PDFs, categorized notices, attendance analytics, and real-time student tools.\n\n` +
+        `Official NSUT circular PDFs, categorized notices and instant search.\n\n` +
         `<b>📂 Notice Commands:</b>\n` +
         `• 📄 <b>/notices</b> — Browse circulars with category tabs & 1-tap PDF downloads\n` +
         `• 📝 <b>/exams</b> — View Exams, Datesheets & Seating Plans\n` +
@@ -460,11 +458,7 @@ export async function POST(req: NextRequest) {
         `• 💼 <b>/placements</b> — View Training, Placement & Internships\n` +
         `• ⚡ <b>/latest</b> — Send newest official circular PDF directly to chat\n` +
         `• 🔍 <b>/search &lt;query&gt;</b> — Search circulars with category filters\n\n` +
-        `<b>📊 Attendance Commands:</b>\n` +
-        `• 📊 <b>/attendance</b> — Securely check attendance & bunk limits via WebApp\n` +
-        `• 🔓 <b>/unbind</b> — Unlink previously stored roll number\n` +
-        `• ℹ️ <b>/help</b> — Usage & privacy information\n\n` +
-        `🔒 <i>Passwords never touch Telegram chat messages. Logins happen exclusively in the WebApp.</i>`;
+        `• ℹ️ <b>/help</b> — Usage information`;
 
       await sendTelegramMessage(chatId, welcomeText);
       return NextResponse.json({ ok: true });
@@ -537,41 +531,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
-    // Command: /attendance
-    if (text.startsWith('/attendance')) {
-      const token = generateWebAppToken(userId);
-      const webAppUrl = `${BASE_URL}/auth/telegram?token=${encodeURIComponent(token)}`;
-      const boundRoll = getBoundRollNumber(userId);
-      const promptText = boundRoll
-        ? `🔐 <b>Student Portal Attendance</b>\n\nBound Account: <code>${boundRoll}</code>\n\nClick below to securely open your attendance dashboard:`
-        : `🔐 <b>Student Portal Attendance</b>\n\nClick the button below to launch the secure WebApp login. Your credentials are sent directly over TLS 1.3 to the backend and never touch chat logs.`;
-
-      const keyboard = {
-        inline_keyboard: [
-          [
-            {
-              text: '📊 Open Attendance Dashboard',
-              web_app: { url: webAppUrl },
-            },
-          ],
-        ],
-      };
-
-      await sendTelegramMessage(chatId, promptText, keyboard);
-      return NextResponse.json({ ok: true });
-    }
-
-    // Command: /unbind
-    if (text.startsWith('/unbind')) {
-      const success = unbindAccount(userId);
-      const response = success
-        ? `✅ <b>Account successfully unlinked.</b> You can now log in with a new roll number via /attendance.`
-        : `ℹ️ No active roll number was bound to your Telegram ID.`;
-
-      await sendTelegramMessage(chatId, response);
-      return NextResponse.json({ ok: true });
-    }
-
     // Command: /help
     if (text.startsWith('/help')) {
       const helpText =
@@ -580,8 +539,7 @@ export async function POST(req: NextRequest) {
         `• <b>Attachments Only Toggle:</b> Tap the 📎 button to show only notices with downloadable PDF attachments.\n` +
         `• <b>Direct PDF Delivery:</b> Tap any 📄 PDF button or send /latest to get circulars as native PDF document files.\n` +
         `• <b>Search Circulars:</b> Use /search &lt;query&gt; (e.g. <code>/search timetable</code>) to search across all archived circulars.\n` +
-        `• <b>Attendance & Bunk Limits:</b> Use /attendance to calculate exact required or skippable classes for 75%.\n` +
-        `• <b>Zero-Knowledge Security:</b> Passwords are never stored or logged and only exist in-memory during active sessions.\n\n` +
+        `\n` +
         `Support & Web Portal: <a href="${BASE_URL}">${BASE_URL}</a>`;
 
       await sendTelegramMessage(chatId, helpText);
@@ -598,7 +556,7 @@ export async function POST(req: NextRequest) {
     // Default fallback for unknown slash commands
     await sendTelegramMessage(
       chatId,
-      `Unrecognized command. Type /notices for circulars, /search &lt;keywords&gt; for fuzzy search, or /attendance for attendance dashboard.`
+      `Unrecognized command. Type /notices for circulars, /search &lt;keywords&gt; for fuzzy search, or /help.`
     );
     return NextResponse.json({ ok: true });
   } catch (err: any) {

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import * as cheerio from 'cheerio';
 import { createHash } from 'crypto';
-import { Notice } from '@/lib/ims/types';
+import { Notice } from '@/lib/notices/types';
 
 const NOTIFICATIONS_URL = 'https://www.imsnsit.org/imsnsit/notifications.php';
 

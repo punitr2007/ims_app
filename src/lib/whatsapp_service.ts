@@ -161,11 +161,6 @@ export async function sendWhatsAppCategoryMenu(to: string) {
                 title: '⚡ Send Newest PDF',
                 description: 'Directly download newest circular document',
               },
-              {
-                id: 'quick_attendance',
-                title: '📊 Check Attendance',
-                description: 'Open secure Attendance & Bunk limit portal',
-              },
             ],
           },
         ],

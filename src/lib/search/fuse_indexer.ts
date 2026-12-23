@@ -1,5 +1,5 @@
 import Fuse, { IFuseOptions } from 'fuse.js';
-import { Notice } from '../ims/types';
+import { Notice } from '../notices/types';
 
 const FUSE_OPTIONS: IFuseOptions<Notice> = {
   keys: [

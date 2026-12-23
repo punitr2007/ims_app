@@ -89,14 +89,6 @@ export async function POST(req: NextRequest) {
               continue;
             }
 
-            if (replyId === 'quick_attendance') {
-              await sendWhatsAppText(
-                from,
-                `📊 *IMS NSUT Attendance Dashboard*\n\nSecurely check your attendance and calculate bunk limits at:\n${BASE_URL}/attendance`
-              );
-              continue;
-            }
-
             if (replyId.startsWith('cat_')) {
               const cat = replyId.replace('cat_', '');
               await sendWhatsAppNoticeList(from, cat, 1);
@@ -158,14 +150,6 @@ export async function POST(req: NextRequest) {
             if (text.startsWith('search ') || text.startsWith('find ')) {
               const query = rawText.split(/\s+/).slice(1).join(' ').trim();
               await sendWhatsAppNoticeList(from, 'all', 1, query);
-              continue;
-            }
-
-            if (text === 'attendance' || text === 'bunk') {
-              await sendWhatsAppText(
-                from,
-                `📊 *IMS NSUT Attendance Dashboard*\n\nCheck attendance & calculate safe bunks at:\n${BASE_URL}/attendance`
-              );
               continue;
             }
 

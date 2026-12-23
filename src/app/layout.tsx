@@ -1,14 +1,20 @@
 import type { Metadata, Viewport } from 'next';
+import { Inter } from 'next/font/google';
 import './globals.css';
-import { Navbar } from '@/components/layout/Navbar';
 import { Analytics } from '@vercel/analytics/next';
-import { ThemeProvider } from '@/context/ThemeContext';
-import { ThemeCustomizerModal } from '@/components/theme/ThemeCustomizerModal';
 import { PWAInstallBanner } from '@/components/pwa/PWAInstallBanner';
 
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-inter',
+});
+
 export const metadata: Metadata = {
-  title: 'IMS NSUT Modern Portal - Attendance, Bunk Simulator & Circulars',
-  description: 'Fast, offline-ready academic portal for NSUT students with live attendance tracking, bunk simulator, and 10,000+ notices search.',
+  title: 'NSUT Circulars — every IMS notice, searchable',
+  description:
+    'Search and read every official NSUT circular, datesheet and notice posted on IMS, with PDFs that open in one tap. Unofficial, student-built.',
   manifest: '/manifest.json',
   icons: {
     icon: '/icon.svg',
@@ -16,8 +22,8 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    statusBarStyle: 'black-translucent',
-    title: 'IMS NSUT',
+    statusBarStyle: 'black',
+    title: 'NSUT Circulars',
   },
   other: {
     'darkreader-lock': '',
@@ -30,56 +36,37 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: 'cover',
-  themeColor: '#020617',
+  themeColor: '#000000',
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <head>
-        <meta name="darkreader-lock" content="" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-        <link rel="apple-touch-icon" href="/icon.svg" />
-      </head>
-      <body className="antialiased min-h-screen flex flex-col justify-between pb-28 sm:pb-8 selection:bg-[var(--brand-from,#84cc16)]/30 selection:text-white" suppressHydrationWarning>
-        <ThemeProvider>
-          <div>
-            <Navbar />
-            <main className="max-w-7xl mx-auto px-3.5 sm:px-6 py-3.5 sm:py-8">
-              {children}
-            </main>
-          </div>
+    <html lang="en" className={inter.variable}>
+      <body>
+        {children}
 
-          <ThemeCustomizerModal />
-          <PWAInstallBanner />
+        <footer className="column site-foot">
+          <p>
+            Unofficial, student-built reader for the Netaji Subhas University of Technology notice board. Every circular
+            and document belongs to NSUT and is served from{' '}
+            <a href="https://www.imsnsit.org/imsnsit/notifications.php" className="underline underline-offset-2 hover:text-white">
+              imsnsit.org
+            </a>
+            .
+          </p>
+        </footer>
 
-          {/* PWA Service Worker Registration */}
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `
-                if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-                  window.addEventListener('load', function() {
-                    navigator.serviceWorker.register('/sw.js').catch(function(err) {
-                      console.debug('[SW Registration Skipped]', err);
-                    });
-                  });
-                }
-              `,
-            }}
-          />
+        <PWAInstallBanner />
 
-          <footer className="border-t border-white/5 py-6 px-4 text-center text-[11px] sm:text-xs text-slate-500 max-w-7xl mx-auto w-full mb-16 sm:mb-0">
-            <p>
-              Unofficial student-built interface for Netaji Subhas University of Technology (NSUT). All notices and portal data remain property of IMS NSIT.
-            </p>
-          </footer>
-        </ThemeProvider>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}`,
+          }}
+        />
         <Analytics />
       </body>
     </html>
